@@ -1,0 +1,91 @@
+
+================================================================================
+MAGNETIC HYPERTHERMIA SIMULATION - SCIENTIFIC VALIDATION TESTS
+================================================================================
+
+--------------------------------------------------------------------------------
+
+Test 1: Tumor center temperature monotonically increases with magnetic field frequency
+
+Config: frequency range 50-500 kHz, 1500 steps (150s), seed=42
+  Frequency 50 kHz -> Tumor center temp 38.20C
+  Frequency 100 kHz -> Tumor center temp 39.40C
+  Frequency 150 kHz -> Tumor center temp 40.59C
+  Frequency 200 kHz -> Tumor center temp 41.78C
+  Frequency 250 kHz -> Tumor center temp 42.97C
+  Frequency 300 kHz -> Tumor center temp 44.16C
+  Frequency 350 kHz -> Tumor center temp 45.35C
+  Frequency 400 kHz -> Tumor center temp 46.54C
+  Frequency 450 kHz -> Tumor center temp 47.73C
+  Frequency 500 kHz -> Tumor center temp 48.92C
+[PASS] Temperature increases monotonically with frequency
+    Expected: Each frequency temp > previous frequency temp
+    Actual:   Range 38.20 - 48.92C
+[PASS] Total temperature rise 10.72C >= 10C
+    Expected: >= 10C
+    Actual:   10.72C
+
+  This test: 2 passed, 0 failed
+
+--------------------------------------------------------------------------------
+
+Test 2: Tumor edge temperature decreases with increasing perfusion rate
+
+Config: base perfusion 0.002/s, multiplier range 0.2-8x, seed=42
+  Perfusion 0.0004/s (0.2x) -> Edge temp 38.08C
+  Perfusion 0.0010/s (0.5x) -> Edge temp 37.94C
+  Perfusion 0.0020/s (1x) -> Edge temp 37.63C
+  Perfusion 0.0040/s (2x) -> Edge temp 37.24C
+  Perfusion 0.0080/s (4x) -> Edge temp 37.06C
+  Perfusion 0.0160/s (8x) -> Edge temp 37.02C
+[PASS] Tumor edge temperature decreases monotonically with perfusion
+    Expected: Each perfusion temp < previous perfusion temp
+    Actual:   Range 37.02 - 38.08C
+[PASS] Total temperature drop 1.06C >= 0.5C
+    Expected: >= 0.5C
+    Actual:   1.06C
+
+  This test: 2 passed, 0 failed
+
+--------------------------------------------------------------------------------
+
+Test 3: Backend temperature data includes CEM43 and necrosis fraction time series
+
+Config: 500 steps, sample every 50 steps, seed=42
+  Collected 11 time points
+    t=0.0s: CEM43=0.00 (max=0.00), necrosis=0.0%, temp=37.0C
+    t=5.0s: CEM43=0.00 (max=0.00), necrosis=0.0%, temp=37.7C
+    t=10.0s: CEM43=0.00 (max=0.00), necrosis=0.0%, temp=38.5C
+    t=15.0s: CEM43=0.00 (max=0.00), necrosis=0.0%, temp=39.1C
+    t=20.0s: CEM43=0.00 (max=0.00), necrosis=0.0%, temp=39.8C
+    t=25.0s: CEM43=0.00 (max=0.00), necrosis=0.0%, temp=40.4C
+    t=30.0s: CEM43=0.00 (max=0.01), necrosis=0.0%, temp=41.0C
+    t=35.0s: CEM43=0.00 (max=0.02), necrosis=0.0%, temp=41.5C
+    t=40.0s: CEM43=0.00 (max=0.04), necrosis=0.0%, temp=42.0C
+    t=45.0s: CEM43=0.00 (max=0.08), necrosis=0.0%, temp=42.4C
+    t=50.0s: CEM43=0.00 (max=0.14), necrosis=0.0%, temp=42.8C
+[PASS] All time points contain valid CEM43 thermal dose data
+    Expected: avgCEM43 >= 0 for all time points
+    Actual:   Range 0 - 0.14 CEM43
+[PASS] All time points contain valid necrosis fraction data
+    Expected: 0 <= necrosisFraction <= 1 for all time points
+    Actual:   Range 0 - 0.000
+[PASS] CEM43 thermal dose accumulates monotonically over time
+    Expected: CEM43 non-decreasing
+    Actual:   From 0.00 to 0.00
+[PASS] Backend data structure is complete with full time series
+    Expected: Time points >= 5 AND final max dose > 0
+    Actual:   11 time points, final max dose 0.14 CEM43
+
+  This test: 4 passed, 0 failed
+
+================================================================================
+
+TEST SUMMARY:
+  Total passed: 8
+  Total failed: 0
+  Pass rate: 100.0%
+
+================================================================================
+
+All tests passed!

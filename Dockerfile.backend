@@ -1,0 +1,16 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm ci --only=production
+
+COPY api/ ./api/
+COPY src/utils/ ./src/utils/
+COPY src/types/ ./src/types/
+COPY src/physics/ ./src/physics/
+COPY tsconfig.json ./
+
+EXPOSE 3001
+
+CMD ["node", "--import", "tsx", "api/index.ts"]
